@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Taraxacum officinale — Guía Botánica y Recetario Formulado</title>
+ <style>
+   :root {
+     --bg-cream: #faf7f0;
+     --bg-card: #ffffff;
+     --bg-sand: #f1eadc;
+     --text-main: #22291e;
+     --text-muted: #586352;
+     --green-deep: #2c4a26;
+     --green-mid: #4a723e;
+     --gold: #d99b16;
+     --gold-light: #f6e3a8;
+     --border: #dfd6c3;
+     --shadow: 0 8px 24px rgba(34, 41, 30, 0.07);
+   }
+ 
+ * {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+   }
+ 
+   body {
+     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+     background-color: var(--bg-cream);
+     color: var(--text-main);
+     line-height: 1.65;
+   }
+   .imagen-botanica{
+     width:100%;
+     max-width:600px;
+     border-radius:16px;
+     display:block;
+     margin:1rem auto;
+     box-shadow:var(--shadow);
+   }
+   .atribucion{
+     font-size:0.75rem;
+     text-align:center;
+     color:var(--text-muted);
+   }
+ 
+   /* Header & Navigation */
+   header {
+     background: linear-gradient(135deg, var(--green-deep) 0%, #1d3319 100%);
+     color: #fff;
+     padding: 3rem 1.5rem 2.25rem;
+     text-align: center;
+     border-bottom: 4px solid var(--gold);
+   }
+ 
+   .scientific-badge {
+     display: inline-block;
+     background: rgba(217, 155, 22, 0.2);
+     border: 1px solid var(--gold);
+     color: var(--gold-light);
+     font-size: 0.85rem;
+     letter-spacing: 0.08em;
+     text-transform: uppercase;
+     padding: 0.25rem 0.85rem;
+     border-radius: 999px;
+     margin-bottom: 0.75rem;
+   }
+ 
+   header h1 {
+     font-family: Georgia, 'Times New Roman', serif;
+     font-size: clamp(2rem, 4vw, 3rem);
+     font-weight: 700;
+     margin-bottom: 0.5rem;
+   }
+ 
+   header p {
+     max-width: 680px;
+     margin: 0 auto 1.75rem;
+     color: #dbe4d8;
+     font-size: 1.05rem;
+   }
+ 
+   .nav-tabs {
+     display: inline-flex;
+     background: rgba(255, 255, 255, 0.1);
+     padding: 0.35rem;
+     border-radius: 999px;
+     gap: 0.35rem;
+     flex-wrap: wrap;
+     justify-content: center;
+   }
+ 
+   .nav-btn {
+     background: transparent;
+     border: none;
+     color: #fff;
+     padding: 0.65rem 1.4rem;
+     border-radius: 999px;
+     font-weight: 600;
+     font-size: 0.95rem;
+     cursor: pointer;
+     transition: all 0.2s ease;
+   }
+ 
+   .nav-btn:hover {
+     background: rgba(255, 255, 255, 0.12);
+   }
+ 
+   .nav-btn.active {
+     background: var(--gold);
+     color: #1b2217;
+   }
+ 
+   /* Container */
+   main {
+     max-width: 1120px;
+     margin: 0 auto;
+     padding: 2.5rem 1.25rem 4rem;
+   }
+ 
+   .section-panel {
+     display: none;
+     animation: fadeIn 0.3s ease;
+   }
+ 
+   .section-panel.active {
+     display: block;
+   }
+ 
+   @keyframes fadeIn {
+     from { opacity: 0; transform: translateY(6px); }
+     to { opacity: 1; transform: translateY(0); }
+   }
+ 
+   h2.section-title {
+     font-family: Georgia, serif;
+     font-size: 1.85rem;
+     color: var(--green-deep);
+     margin-bottom: 0.5rem;
+   }
+ 
+   .section-subtitle {
+     color: var(--text-muted);
+     margin-bottom: 2rem;
+     max-width: 760px;
+   }
+ 
+   /* Grid Cards for Characteristics */
+   .grid-cards {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+     gap: 1.25rem;
+     margin-bottom: 2.5rem;
+   }
+ 
+   .card {
+     background: var(--bg-card);
+     border: 1px solid var(--border);
+     border-radius: 14px;
+     padding: 1.5rem;
+     box-shadow: var(--shadow);
+   }
+ 
+   .card-tag {
+     display: inline-block;
+     font-size: 0.75rem;
+     font-weight: 700;
+     text-transform: uppercase;
+     letter-spacing: 0.06em;
+     color: var(--green-mid);
+     background: var(--bg-sand);
+     padding: 0.2rem 0.65rem;
+     border-radius: 6px;
+     margin-bottom: 0.65rem;
+   }
+ 
+   .card h3 {
+     font-size: 1.2rem;
+     color: var(--green-deep);
+     margin-bottom: 0.5rem;
+   }
+ 
+   .card ul {
+     padding-left: 1.2rem;
+     color: var(--text-main);
+   }
+ 
+   .card li {
+     margin-bottom: 0.4rem;
+   }
+ 
+   /* Table */
+   .table-wrapper {
+     overflow-x: auto;
+     background: var(--bg-card);
+     border: 1px solid var(--border);
+     border-radius: 14px;
+     box-shadow: var(--shadow);
+     margin-bottom: 2rem;
+   }
+ 
+   table {
+     width: 100%;
+     border-collapse: collapse;
+     text-align: left;
+   }
+ 
+   th {
+     background: var(--green-deep);
+     color: #fff;
+     padding: 0.9rem 1.1rem;
+     font-size: 0.9rem;
+     letter-spacing: 0.03em;
+   }
+ 
+   td {
+     padding: 0.85rem 1.1rem;
+     border-bottom: 1px solid var(--border);
+     font-size: 0.95rem;
+   }
+ 
+   tr:last-child td {
+     border-bottom: none;
+   }
+ 
+   tr:nth-child(even) td {
+     background: #fcfaf5;
+   }
+ 
+   /* Recipe Controls */
+   .controls-bar {
+     display: flex;
+     flex-wrap: wrap;
+     justify-content: space-between;
+     align-items: center;
+     gap: 1rem;
+     background: var(--bg-sand);
+     border: 1px solid var(--border);
+     padding: 1rem 1.25rem;
+     border-radius: 12px;
+     margin-bottom: 1.75rem;
+   }
+ 
+   .control-group {
+     display: flex;
+     align-items: center;
+     gap: 0.5rem;
+     flex-wrap: wrap;
+   }
+ 
+   .control-label {
+     font-weight: 700;
+     font-size: 0.9rem;
+     color: var(--green-deep);
+     margin-right: 0.25rem;
+   }
+ 
+   .pill-btn {
+     background: #fff;
+     border: 1px solid var(--border);
+     color: var(--text-main);
+     padding: 0.4rem 0.85rem;
+     border-radius: 8px;
+     font-size: 0.88rem;
+     font-weight: 600;
+     cursor: pointer;
+     transition: all 0.15s ease;
+   }
+ 
+   .pill-btn:hover {
+     border-color: var(--green-mid);
+   }
+ 
+   .pill-btn.active {
+     background: var(--green-deep);
+     color: #fff;
+     border-color: var(--green-deep);
+   }
+ 
+   /* Recipe Cards */
+   .recipes-grid {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+     gap: 1.5rem;
+   }
+ 
+   .recipe-card {
+     background: var(--bg-card);
+     border: 1px solid var(--border);
+     border-radius: 16px;
+     overflow: hidden;
+     box-shadow: var(--shadow);
+     display: flex;
+     flex-direction: column;
+   }
+ 
+   .recipe-header {
+     background: var(--bg-sand);
+     padding: 1.25rem 1.5rem;
+     border-bottom: 1px solid var(--border);
+   }
+ 
+   .recipe-meta {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     font-size: 0.8rem;
+     font-weight: 700;
+     color: var(--green-mid);
+     text-transform: uppercase;
+     margin-bottom: 0.35rem;
+   }
+ 
+   .recipe-header h3 {
+     font-family: Georgia, serif;
+     font-size: 1.35rem;
+     color: var(--green-deep);
+   }
+ 
+   .recipe-body {
+     padding: 1.5rem;
+     flex: 1;
+     display: flex;
+     flex-direction: column;
+     gap: 1.15rem;
+   }
+ 
+   .formula-box {
+     background: #fbf9f3;
+     border: 1px dashed #cbbd9e;
+     border-radius: 10px;
+     padding: 1rem;
+   }
+ 
+   .formula-box h4 {
+     font-size: 0.85rem;
+     text-transform: uppercase;
+     letter-spacing: 0.05em;
+     color: var(--green-deep);
+     margin-bottom: 0.6rem;
+   }
+ 
+   .ingredient-list {
+     list-style: none;
+   }
+ 
+   .ingredient-list li {
+     display: flex;
+     justify-content: space-between;
+     padding: 0.35rem 0;
+     border-bottom: 1px solid #efe9da;
+     font-size: 0.94rem;
+   }
+ 
+   .ingredient-list li:last-child {
+     border-bottom: none;
+   }
+ 
+   .qty {
+     font-weight: 700;
+     color: var(--green-deep);
+     font-variant-numeric: tabular-nums;
+   }
+ 
+   .steps-list {
+     padding-left: 1.2rem;
+     font-size: 0.94rem;
+   }
+ 
+   .steps-list li {
+     margin-bottom: 0.45rem;
+   }
+ 
+   .recipe-footer {
+     padding: 0.9rem 1.5rem;
+     background: #fcfaf5;
+     border-top: 1px solid var(--border);
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     font-size: 0.85rem;
+     color: var(--text-muted);
+   }
+ 
+   .copy-btn {
+     background: var(--gold);
+     color: #1f241c;
+     border: none;
+     padding: 0.45rem 0.9rem;
+     border-radius: 8px;
+     font-weight: 700;
+     font-size: 0.82rem;
+     cursor: pointer;
+   }
+ 
+   .copy-btn:hover {
+     filter: brightness(0.95);
+   }
+ 
+   .notice-box {
+     background: #fff8e6;
+     border-left: 4px solid var(--gold);
+     padding: 1rem 1.25rem;
+     border-radius: 8px;
+     font-size: 0.92rem;
+     margin-top: 2rem;
+   }
+ 
+   footer {
+     text-align: center;
+     padding: 2rem 1rem;
+     color: var(--text-muted);
+     font-size: 0.88rem;
+     border-top: 1px solid var(--border);
+   }
+ </style>
+</head>
+<body>
+ 
+ <header>
+   <span class="scientific-badge">Asteraceae · Taraxacum officinale</span>
+   <h1>El Diente de León</h1>
+   <p>Monografía botánica, composición fitoquímica y recetario técnico con fórmulas exactas en gramos y mililitros.</p>
+   <nav class="nav-tabs" aria-label="Secciones principales">
+     <button class="nav-btn active" data-target="caracteristicas">1. Características Botánicas y Propiedades</button>
+     <button class="nav-btn" data-target="recetario">2. Recetario y Fórmulas Exactas</button>
+   </nav>
+ </header>
+ 
+ <main>
+   <!--SECCIÓN 1: CARACTERÍSTICAS -->
+   <section id="caracteristicas" class="section-panel active">
+     <h2 class="section-title">Características Morfológicas y Fitoquímicas</h2>
+     <p class="section-subtitle">
+       Planta herbácea perenne de la familia de las asteráceas, aprovechable íntegramente desde la raíz pivotante hasta la inflorescencia.
+     </p>
+     <img class="imagen-botanica" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Taraxacum_officinale_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-135_0243-caps.jpg/960px-Taraxacum_officinale_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-135_0243-caps.jpg" alt="Ilustración botánica histórica de Taraxacum officinale (Diente de León)" />
+     <p class="atribucion">Ilustración de Köhler’s Medizinal‑Pflanzen, dominio público</p>
+ 
+     <div class="grid-cards">
+       <article class="card">
+         <span class="card-tag">Morfología</span>
+         <h3>Estructura Vegetal</h3>
+         <ul>
+           <li><strong>Hojas:</strong> Basales en roseta, profundamente dentadas (de ahí su nombre <em>dens leonis</em>), glabras y de sabor amargo.</li>
+           <li><strong>Tallo (escapo):</strong> Cilíndrico, hueco, sin hojas y con látex blanco lechoso en su interior.</li>
+           <li><strong>Flor:</strong> Capítulo solitario de lígulas amarillo intenso que se cierra al anochecer y madura en un vilano esférico de aquenios.</li>
+           <li><strong>Raíz:</strong> Pivotante, carnosa, pardo oscura por fuera y blanca por dentro, capaz de alcanzar hasta 40 cm.</li>
+         </ul>
+       </article>
+ 
+       <article class="card">
+         <span class="card-tag">Composición Nutricional</span>
+         <h3>Aporte por 100 g de Hoja Fresca</h3>
+         <ul>
+           <li><strong>Vitamina K1:</strong> ~778 µg (esencial para la coagulación y salud ósea).</li>
+           <li><strong>Vitamina A (betacarotenos):</strong> ~508 µg EAR.</li>
+           <li><strong>Minerales:</strong> Alta concentración de potasio (~397 mg), calcio (187 mg) y hierro (3.1 mg).</li>
+           <li><strong>Fibra y carbohidratos:</strong> La raíz almacena hasta un 25–40 % de <strong>inulina</strong> en otoño (prebiótico natural).</li>
+         </ul>
+       </article>
+ 
+       <article class="card">
+         <span class="card-tag">Fitoterapia</span>
+         <h3>Principios Activos y Acción</h3>
+         <ul>
+           <li><strong>Lactonas sesquiterpénicas (taraxacina):</strong> Responsables del sabor amargo; estimulan las secreciones gástricas y biliares (acción colerética y colagoga).</li>
+           <li><strong>Triterpenos y flavonoides:</strong> Apigenina y luteolina con actividad antioxidante y hepatoprotectora.</li>
+           <li><strong>Sales de potasio:</strong> Promueven una diuresis equilibrada sin provocar pérdida neta de potasio.</li>
+         </ul>
+       </article>
+     </div>
+ 
+     <h3 style="font-family: Georgia, serif; color: var(--green-deep); margin-bottom: 0.75rem;">
+       Calendario de Recolección y Uso por Órgano Vegetal
+     </h3>
+     <div class="table-wrapper">
+       <table>
+         <thead>
+           <tr>
+             <th>Parte de la Planta</th>
+             <th>Época Óptima</th>
+             <th>Compuesto Dominante</th>
+             <th>Aplicación Culinaria / Galénica</th>
+           </tr>
+         </thead>
+         <tbody>
+           <tr>
+             <td><strong>Hojas tiernas</strong></td>
+             <td>Primavera temprana (antes de la floración)</td>
+             <td>Vitaminas A, C, K, potasio y taraxacina suave</td>
+             <td>Ensaladas frescas, salteados, jugos verdes e infusiones depurativas.</td>
+           </tr>
+           <tr>
+             <td><strong>Capítulos florales</strong></td>
+             <td>Primavera y verano (mediodía soleado)</td>
+             <td>Carotenoides, polifenoles y néctar</td>
+             <td>Miel vegetal (jarabe), vinos florales, buñuelos y aceite macerado.</td>
+           </tr>
+           <tr>
+             <td><strong>Raíz pivotante</strong></td>
+             <td>Otoño tardío e invierno</td>
+             <td>Inulina (hasta 40 %), taraxasterol y principios amargos</td>
+             <td>Decocción hepática, sustituto de café tostado y tintura madre 1:5.</td>
+           </tr>
+         </tbody>
+       </table>
+     </div>
+   </section>
+ 
+   <!--SECCIÓN 2: RECETARIO FORMULADO -->
+   <section id="recetario" class="section-panel">
+     <h2 class="section-title">Recetario con Fórmulas y Cantidades Exactas</h2>
+     <p class="section-subtitle">
+       Todas las formulaciones están estandarizadas en peso (gramos) y volumen (mililitros) para garantizar reproducibilidad y dosificación precisa.
+     </p>
+ 
+     <div class="controls-bar">
+       <div class="control-group" id="filter-group">
+         <span class="control-label">Filtrar por parte:</span>
+         <button class="pill-btn active" data-filter="all">Todas</button>
+         <button class="pill-btn" data-filter="raiz">Raíz</button>
+         <button class="pill-btn" data-filter="flor">Flores</button>
+         <button class="pill-btn" data-filter="hoja">Hojas</button>
+       </div>
+ 
+       <div class="control-group" id
